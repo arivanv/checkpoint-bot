@@ -168,17 +168,23 @@ async def get_purpose(update: Update, context: ContextTypes.DEFAULT_TYPE):
     # Управляющим — с именем и тегом отправителя
     for chat_id in (MANAGER_CHAT_ID, MANAGER2_CHAT_ID):
         if chat_id:
+            print(f"[ОТПРАВКА] Управляющий {chat_id}...")
             try:
                 await context.bot.send_message(chat_id=chat_id, text=msg_manager, parse_mode="Markdown")
+                print(f"[OK] Отправлено управляющему {chat_id}")
             except Exception as e:
+                print(f"[ОШИБКА] Управляющий {chat_id}: {e}")
                 logger.error("Ошибка отправки управляющему %s: %s", chat_id, e)
 
     # Охране и доп. чату — без личных данных
     for chat_id in (SECURITY_CHAT_ID, EXTRA_CHAT_ID):
         if chat_id:
+            print(f"[ОТПРАВКА] Охрана/доп {chat_id}...")
             try:
                 await context.bot.send_message(chat_id=chat_id, text=msg_security, parse_mode="Markdown")
+                print(f"[OK] Отправлено в {chat_id}")
             except Exception as e:
+                print(f"[ОШИБКА] chat_id {chat_id}: {e}")
                 logger.error("Ошибка отправки в chat_id=%s: %s", chat_id, e)
 
     return ConversationHandler.END
